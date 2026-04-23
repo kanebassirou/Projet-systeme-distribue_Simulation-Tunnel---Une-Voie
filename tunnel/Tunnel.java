@@ -8,12 +8,12 @@ import java.util.concurrent.Semaphore;
  */
 public class Tunnel {
     // Variables demandées
-    private String directionActuelle = "AUCUNE";
-    private int nombreVoitures = 0;
+    private volatile String directionActuelle = "AUCUNE";
+    private volatile int nombreVoitures = 0;
     
     // Variables pour gérer la famine (starvation)
-    private int attenteNord = 0;
-    private int attenteSud = 0;
+    private volatile int attenteNord = 0;
+    private volatile int attenteSud = 0;
 
     // Mutex pour l'exclusion mutuelle permettant de modifier les variables en toute sécurité
     private final Semaphore mutex = new Semaphore(1, true);
@@ -131,4 +131,10 @@ public class Tunnel {
         }
         mutex.release();
     }
+
+    // -- Getters pour l'interface graphique JavaFX --
+    public String getDirectionActuelle() { return directionActuelle; }
+    public int getNombreVoitures() { return nombreVoitures; }
+    public int getAttenteNord() { return attenteNord; }
+    public int getAttenteSud() { return attenteSud; }
 }
